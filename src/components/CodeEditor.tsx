@@ -34,7 +34,7 @@ export const CodeEditor = ({ code }: CodeEditorProps) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'scratch_convertido.py';
+    a.download = 'spike_convertido.py';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -53,17 +53,17 @@ export const CodeEditor = ({ code }: CodeEditorProps) => {
           Código Python Gerado
         </h2>
         <p className="text-gray-600">
-          Aqui está o código convertido dos blocos Scratch
+          Aqui está o código convertido dos blocos LEGO Spike Prime
         </p>
       </div>
 
       <Card className="max-w-4xl mx-auto">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center space-x-2">
-            <div className="bg-gradient-to-r from-scratch-green to-scratch-teal p-2 rounded-lg">
+            <div className="bg-gradient-to-r from-blue-600 to-yellow-500 p-2 rounded-lg">
               <Play className="h-5 w-5 text-white" />
             </div>
-            <span>scratch_convertido.py</span>
+            <span>spike_convertido.py</span>
           </CardTitle>
           
           <div className="flex space-x-2">
@@ -80,7 +80,7 @@ export const CodeEditor = ({ code }: CodeEditorProps) => {
             <Button 
               size="sm"
               onClick={downloadCode}
-              className="flex items-center space-x-1 bg-gradient-to-r from-scratch-blue to-scratch-purple hover:from-scratch-blue/90 hover:to-scratch-purple/90"
+              className="flex items-center space-x-1 bg-gradient-to-r from-blue-600 to-yellow-500 hover:from-blue-700 hover:to-yellow-600"
             >
               <Download className="h-4 w-4" />
               <span>Baixar</span>
@@ -93,7 +93,7 @@ export const CodeEditor = ({ code }: CodeEditorProps) => {
             <textarea
               value={codeValue}
               onChange={(e) => setCodeValue(e.target.value)}
-              className="w-full h-96 p-4 bg-gray-900 text-green-400 font-mono text-sm rounded-lg border-0 resize-none focus:ring-2 focus:ring-scratch-blue focus:outline-none"
+              className="w-full h-96 p-4 bg-gray-900 text-green-400 font-mono text-sm rounded-lg border-0 resize-none focus:ring-2 focus:ring-blue-600 focus:outline-none"
               spellCheck={false}
             />
             
@@ -107,10 +107,10 @@ export const CodeEditor = ({ code }: CodeEditorProps) => {
             </div>
           </div>
           
-          <div className="mt-4 p-3 bg-blue-50 rounded-lg border-l-4 border-scratch-blue">
+          <div className="mt-4 p-3 bg-blue-50 rounded-lg border-l-4 border-blue-600">
             <p className="text-sm text-blue-800">
-              <strong>💡 Dica:</strong> Você pode editar o código diretamente no editor acima. 
-              Use o botão "Copiar" para colar em seu IDE favorito ou "Baixar" para salvar como arquivo .py
+              <strong>🤖 Dica:</strong> Você pode editar o código diretamente no editor acima. 
+              Use o botão "Copiar" para colar no LEGO Spike Prime App ou "Baixar" para salvar como arquivo .py
             </p>
           </div>
         </CardContent>

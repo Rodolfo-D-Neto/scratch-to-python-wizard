@@ -5,40 +5,52 @@ import { Badge } from '@/components/ui/badge';
 export const ExamplesSection = () => {
   const examples = [
     {
-      scratch: "diga 'Olá mundo!'",
-      python: 'print("Olá mundo!")',
-      category: "Saída",
-      color: "bg-scratch-blue"
+      spike: "motor A girar por 1 segundo",
+      python: 'motor_a.run_for_seconds(1)',
+      category: "Motor",
+      color: "bg-blue-600"
     },
     {
-      scratch: "espere 2 segundos",
-      python: "time.sleep(2)",
-      category: "Tempo",
-      color: "bg-scratch-orange"
+      spike: "definir potência do motor A para 75%",
+      python: "motor_a.set_power(75)",
+      category: "Motor",
+      color: "bg-blue-600"
     },
     {
-      scratch: "repita 10 vezes",
-      python: "for i in range(10):",
-      category: "Loop",
-      color: "bg-scratch-yellow"
+      spike: "esperar até sensor de distância < 10 cm",
+      python: "wait_until(distance_sensor.get_distance_cm() < 10)",
+      category: "Sensor",
+      color: "bg-green-600"
     },
     {
-      scratch: "se touching mouse então",
-      python: "if mouse_touching():",
+      spike: "se sensor de cor detectar azul então",
+      python: "if color_sensor.get_color() == 'blue':",
       category: "Condição",
-      color: "bg-scratch-green"
+      color: "bg-purple-600"
     },
     {
-      scratch: "mude x por 10",
-      python: "x += 10",
-      category: "Variável",
-      color: "bg-scratch-red"
+      spike: "repetir 5 vezes",
+      python: "for i in range(5):",
+      category: "Loop",
+      color: "bg-yellow-600"
     },
     {
-      scratch: "pergunte 'Qual seu nome?' e espere",
-      python: 'nome = input("Qual seu nome?")',
-      category: "Entrada",
-      color: "bg-scratch-purple"
+      spike: "tocar som 'beep' por 0.5 segundos",
+      python: "hub.speaker.beep(frequency=1000, duration=0.5)",
+      category: "Som",
+      color: "bg-red-600"
+    },
+    {
+      spike: "acender LED na cor verde",
+      python: "hub.light_matrix.set_pixel(2, 2, 100)",
+      category: "LED",
+      color: "bg-orange-600"
+    },
+    {
+      spike: "ler valor do sensor de força",
+      python: "force_value = force_sensor.get_force_newton()",
+      category: "Sensor",
+      color: "bg-green-600"
     }
   ];
 
@@ -49,7 +61,7 @@ export const ExamplesSection = () => {
           Exemplos de Conversão
         </h2>
         <p className="text-gray-600">
-          Veja como diferentes blocos do Scratch são convertidos para Python
+          Veja como diferentes blocos do LEGO Spike Prime são convertidos para Python
         </p>
       </div>
 
@@ -58,7 +70,7 @@ export const ExamplesSection = () => {
           <Card key={index} className="hover:shadow-lg transition-shadow duration-200">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Bloco Scratch</CardTitle>
+                <CardTitle className="text-lg">Bloco Spike</CardTitle>
                 <Badge className={`${example.color} text-white`}>
                   {example.category}
                 </Badge>
@@ -66,9 +78,9 @@ export const ExamplesSection = () => {
             </CardHeader>
             
             <CardContent className="space-y-4">
-              {/* Bloco Scratch simulado */}
+              {/* Bloco Spike simulado */}
               <div className={`${example.color} text-white p-3 rounded-lg shadow-md`}>
-                <p className="font-medium text-sm">{example.scratch}</p>
+                <p className="font-medium text-sm">{example.spike}</p>
               </div>
               
               {/* Seta de conversão */}
@@ -90,10 +102,10 @@ export const ExamplesSection = () => {
       </div>
 
       <div className="text-center">
-        <div className="inline-flex items-center space-x-2 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
-          <span className="text-2xl">🚀</span>
+        <div className="inline-flex items-center space-x-2 p-4 bg-gradient-to-r from-blue-50 to-yellow-50 rounded-lg border border-blue-200">
+          <span className="text-2xl">🤖</span>
           <p className="text-gray-700">
-            <strong>Em breve:</strong> Suporte para mais blocos, estruturas condicionais complexas e funções personalizadas!
+            <strong>Em breve:</strong> Suporte para mais sensores, motores múltiplos, giroscópio e comunicação entre hubs!
           </p>
         </div>
       </div>
